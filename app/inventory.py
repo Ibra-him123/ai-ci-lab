@@ -12,5 +12,3 @@ def remove_stock(stock, item, qty):
 
 def low_stock(stock, threshold):
     return [item for item, qty in stock.items() if qty < threshold]
-
-
