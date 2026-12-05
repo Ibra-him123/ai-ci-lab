@@ -1,4 +1,4 @@
-﻿import numpy as np
+import numpy as np
 import pandas as pd
 
 rng = np.random.default_rng(42)
@@ -8,13 +8,17 @@ df = pd.DataFrame({
     "files_changed": rng.integers(1, 40, n),
     "lines_changed": rng.integers(5, 1500, n),
     "deps_updated": rng.integers(0, 8, n),
+    "test_duration_trend": rng.normal(0.0, 1.5, n),
+    "author_recent_commits": rng.integers(1, 25, n),
 })
 
 score = (
     0.04 * df["files_changed"]
     + 0.0015 * df["lines_changed"]
     + 0.25 * df["deps_updated"]
-    - 3.2
+    + 0.35 * df["test_duration_trend"]
+    + 0.05 * df["author_recent_commits"]
+    - 3.8
     + rng.normal(0, 0.5, n)
 )
 probability = 1 / (1 + np.exp(-score))
