@@ -1,6 +1,7 @@
 import pytest
 from app.inventory import add_stock, low_stock, remove_stock
 
+
 @pytest.mark.core
 def test_add_new_item():
     assert add_stock({}, "pen", 5) == {"pen": 5}
