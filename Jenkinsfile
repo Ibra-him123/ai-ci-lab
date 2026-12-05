@@ -1,4 +1,4 @@
-﻿pipeline {
+pipeline {
   agent any
   stages {
     stage('Install') {
@@ -14,7 +14,7 @@
       steps {
         sh '''
           . .venv/bin/activate
-          git fetch origin main:refs/remotes/origin/main
+          git fetch origin +refs/heads/main:refs/remotes/origin/main
           python ml/generate_history.py
           python ml/train.py
           python ml/predict_risk.py origin/main
