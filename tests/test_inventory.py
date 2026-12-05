@@ -30,3 +30,4 @@ def test_low_stock_finds_items():
 def test_low_stock_empty():
     assert low_stock({"book": 10}, 5) == []
 
+
