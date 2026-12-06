@@ -1,12 +1,13 @@
-﻿def parse_orders(lines):
+def parse_orders(lines):
     """Turn lines like "1,pen,10,1.50" into a list of dicts
     with keys id, item, qty, price (correct types)."""
     orders = []
+    append = orders.append
     for line in lines:
-        parts = line.strip().split(",")
+        parts = line.split(",")
         if len(parts) != 4:
             raise ValueError(f"Invalid line: {line}")
-        orders.append({
+        append({
             "id": int(parts[0]),
             "item": parts[1],
             "qty": int(parts[2]),
@@ -18,5 +19,3 @@
 def order_total(order):
     """Return qty * price rounded to 2 decimals."""
     return round(order["qty"] * order["price"], 2)
-
-# helper comment
