@@ -1,4 +1,4 @@
-name: AI-Enabled CI
+﻿name: AI-Enabled CI
 on:
   pull_request:
     branches: [main]
@@ -75,7 +75,7 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     env:
-      P95_THRESHOLD: '1.15'
+      P95_THRESHOLD: '1.10'
       P99_THRESHOLD: '1.25'
       MEM_THRESHOLD: '1.15'
     steps:

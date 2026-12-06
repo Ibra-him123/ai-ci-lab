@@ -1,7 +1,7 @@
-pipeline {
+﻿pipeline {
   agent any
   environment {
-    P95_THRESHOLD = '1.15'
+    P95_THRESHOLD = '1.10'
     P99_THRESHOLD = '1.25'
     MEM_THRESHOLD = '1.15'
   }
