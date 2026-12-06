@@ -1,10 +1,10 @@
-import json
+﻿import json
 import os
 import sys
 
-p95_thresh = float(os.environ.get("P95_THRESHOLD", 1.15))
+p95_thresh = float(os.environ.get("P95_THRESHOLD", 1.10))
 p99_thresh = float(os.environ.get("P99_THRESHOLD", 1.25))
-mem_thresh = float(os.environ.get("MEM_THRESHOLD", 1.15))
+mem_thresh = float(os.environ.get("MEM_THRESHOLD", 1.10))
 
 with open("perf/baseline.json") as f:
     base = json.load(f)
