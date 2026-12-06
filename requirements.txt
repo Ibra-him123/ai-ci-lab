@@ -3,3 +3,8 @@ pandas
 scikit-learn
 joblib
 flake8
+
+requests
+flask
+rich
+click
